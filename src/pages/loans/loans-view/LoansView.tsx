@@ -76,6 +76,7 @@ const granted = new Set<string>([
   'UNDOWRITEOFF_LOAN',
   'RECOVERGUARANTEES_LOAN',
   'CONTRACT_TERMINATION_LOAN',
+  'CREATE_DELINQUENCY_ACTION',
 ])
 const hasPerm = (p: string) => granted.has(p)
 
@@ -512,6 +513,8 @@ const LoansView = () => {
     show ? [{ label, href: `${base}/${path}` }] : []
   const tabs = [
     { label: 'General', href: `${base}/general` },
+    { label: 'Dashboard', href: `${base}/dashboard` },
+    ...tab(loan?.clientId, 'Credit Origination Status', 'origination-status'),
     { label: 'Account Details', href: `${base}/accountdetail` },
     ...tab(loan?.originalSchedule, 'Original Schedule', 'original-schedule'),
     { label: 'Repayment Schedule', href: `${base}/repayment-schedule` },
@@ -522,6 +525,7 @@ const LoansView = () => {
       'deferred-income'
     ),
     ...tab(loan?.enableBuyDownFee, 'Buy Down Fees', 'buy-down-fees'),
+    ...tab(loan?.status?.active, 'Delinquency Tags', 'delinquency-tags'),
     { label: 'Loan Collateral Details', href: `${base}/loan-collateral` },
     { label: 'Guarantors', href: `${base}/guarantors` },
     ...tab(
@@ -599,6 +603,7 @@ const LoansView = () => {
           context={{
             loan,
             canDetachOriginator: hasPerm('DETACH_LOAN_ORIGINATOR'),
+            canCreateDelinquencyAction: hasPerm('CREATE_DELINQUENCY_ACTION'),
             reload,
           }}
         />

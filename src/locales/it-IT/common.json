@@ -669,7 +669,10 @@
       "transactions": "Transazioni",
       "charges": "Commissioni",
       "documents": "Documenti",
-      "notes": "Note"
+      "notes": "Note",
+      "dashboard": "Cruscotto",
+      "originationStatus": "Stato di origine del credito",
+      "delinquencyTags": "Etichette di morosità"
     }
   }
 }

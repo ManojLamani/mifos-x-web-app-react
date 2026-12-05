@@ -258,6 +258,9 @@ import LoansTrancheDetailsTab from '@/pages/loans/loans-view/tranche-details-tab
 import LoansDeferredIncomeTab from '@/pages/loans/loans-view/deferred-income-tab/LoansDeferredIncomeTab'
 import LoansBuyDownFeesTab from '@/pages/loans/loans-view/buy-down-fees-tab/LoansBuyDownFeesTab'
 import LoansStandingInstructionsTab from '@/pages/loans/loans-view/standing-instructions-tab/LoansStandingInstructionsTab'
+import LoansDashboardTab from '@/pages/loans/loans-view/dashboard-tab/LoansDashboardTab'
+import LoansCreditOriginationStatusTab from '@/pages/loans/loans-view/credit-origination-status-tab/LoansCreditOriginationStatusTab'
+import LoansDelinquencyTagsTab from '@/pages/loans/loans-view/loan-delinquency-tags-tab/LoansDelinquencyTagsTab'
 import SavingsAccountView from '@/pages/saving-product/saving-product-view/SavingProductView'
 import SavingProductGeneralTab from '@/pages/saving-product/saving-product-view/general-tab/SavingProductGeneralTab'
 import SavingProductTransactionTab from '@/pages/saving-product/saving-product-view/transaction-tab/SavingProductTransactionTab'
@@ -1789,6 +1792,11 @@ const AppRoutes = () => {
             element={<LoansView />}
           >
             <Route path="general" element={<LoansGeneralTab />} />
+            <Route path="dashboard" element={<LoansDashboardTab />} />
+            <Route
+              path="origination-status"
+              element={<LoansCreditOriginationStatusTab />}
+            />
             <Route path="accountdetail" element={<LoansAccountDetails />} />
             <Route
               path="repayment-schedule"
@@ -1826,6 +1834,10 @@ const AppRoutes = () => {
               element={<LoansDeferredIncomeTab />}
             />
             <Route path="buy-down-fees" element={<LoansBuyDownFeesTab />} />
+            <Route
+              path="delinquency-tags"
+              element={<LoansDelinquencyTagsTab />}
+            />
             <Route
               path="standing-instructions"
               element={<LoansStandingInstructionsTab />}
